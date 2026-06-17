@@ -119,4 +119,18 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_notifications_user_id ON notifications(user_id);
 `);
 
+// Migration: add audience column to scripts table if it doesn't exist
+const audienceCol = db.prepare("PRAGMA table_info(scripts)").all().find((c: any) => c.name === 'audience');
+if (!audienceCol) {
+  db.exec(`
+    ALTER TABLE scripts ADD COLUMN audience TEXT DEFAULT '进阶' CHECK(audience IN ('新手友好', '进阶', '硬核'));
+    UPDATE scripts SET audience = CASE
+      WHEN difficulty <= 2 THEN '新手友好'
+      WHEN difficulty = 3 OR difficulty = 4 THEN '进阶'
+      WHEN difficulty = 5 THEN '硬核'
+      ELSE '进阶'
+    END;
+  `);
+}
+
 export default db;

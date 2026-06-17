@@ -241,6 +241,7 @@ export default function StoreDashboard() {
                         <td>
                           <div style={{ display: 'flex', gap: 8 }}>
                             <button className="btn btn-ghost btn-sm" onClick={() => navigate(`/scripts/${s.id}`)}>查看</button>
+                            <button className="btn btn-secondary btn-sm" onClick={() => navigate(`/edit-script/${s.id}`)}>编辑</button>
                             <button className="btn btn-danger btn-sm" onClick={() => handleDeleteScript(s.id)}>删除</button>
                           </div>
                         </td>

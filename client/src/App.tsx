@@ -10,6 +10,7 @@ import ScriptDetail from './pages/ScriptDetail';
 import RoomSquare from './pages/RoomSquare';
 import RoomDetail from './pages/RoomDetail';
 import CreateScript from './pages/CreateScript';
+import EditScript from './pages/EditScript';
 import CreateRoom from './pages/CreateRoom';
 import StoreDashboard from './pages/StoreDashboard';
 import AdminDashboard from './pages/AdminDashboard';
@@ -119,6 +120,7 @@ function App() {
                   <Route path="/rooms" element={<RoomSquare />} />
                   <Route path="/rooms/:id" element={<RoomDetail />} />
                   <Route path="/create-script" element={user?.role === 'store' ? <CreateScript /> : <Navigate to="/login" />} />
+                  <Route path="/edit-script/:id" element={user?.role === 'store' ? <EditScript /> : <Navigate to="/login" />} />
                   <Route path="/create-room" element={user?.role === 'store' ? <CreateRoom /> : <Navigate to="/login" />} />
                   <Route path="/store" element={user?.role === 'store' ? <StoreDashboard /> : <Navigate to="/login" />} />
                   <Route path="/admin" element={user?.role === 'admin' ? <AdminDashboard /> : <Navigate to="/login" />} />
