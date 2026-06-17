@@ -40,6 +40,7 @@ db.exec(`
     name TEXT NOT NULL,
     type TEXT NOT NULL,
     difficulty INTEGER NOT NULL CHECK(difficulty BETWEEN 1 AND 5),
+    audience TEXT NOT NULL CHECK(audience IN ('新手友好', '进阶', '硬核')),
     min_players INTEGER NOT NULL,
     max_players INTEGER NOT NULL,
     duration INTEGER NOT NULL,

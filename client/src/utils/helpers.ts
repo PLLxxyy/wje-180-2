@@ -92,3 +92,21 @@ export function getStatusLabel(status: string): string {
 export function renderDifficulty(level: number): string {
   return '★'.repeat(level) + '☆'.repeat(5 - level);
 }
+
+export function getAudienceTagClass(audience: string): string {
+  switch (audience) {
+    case '新手友好': return 'tag-audience-beginner';
+    case '进阶': return 'tag-audience-advanced';
+    case '硬核': return 'tag-audience-hardcore';
+    default: return 'tag-default';
+  }
+}
+
+export function getAudienceEmoji(audience: string): string {
+  switch (audience) {
+    case '新手友好': return '🌱';
+    case '进阶': return '🔥';
+    case '硬核': return '💀';
+    default: return '🎯';
+  }
+}

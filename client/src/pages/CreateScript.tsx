@@ -7,6 +7,7 @@ export default function CreateScript() {
   const [name, setName] = useState('');
   const [type, setType] = useState('推理');
   const [difficulty, setDifficulty] = useState(3);
+  const [audience, setAudience] = useState('新手友好');
   const [minPlayers, setMinPlayers] = useState(4);
   const [maxPlayers, setMaxPlayers] = useState(6);
   const [duration, setDuration] = useState(180);
@@ -30,7 +31,7 @@ export default function CreateScript() {
     setLoading(true);
     try {
       await api.createScript({
-        name, type, difficulty,
+        name, type, difficulty, audience,
         minPlayers, maxPlayers, duration, description,
         tags: tags ? tags.split(',').map(t => t.trim()).filter(Boolean) : []
       });
@@ -65,7 +66,7 @@ export default function CreateScript() {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
                 <div className="form-group">
                   <label className="form-label">剧本类型 *</label>
                   <select className="form-select" value={type} onChange={e => setType(e.target.value)}>
@@ -84,6 +85,15 @@ export default function CreateScript() {
                     <option value={3}>★★★☆☆ 中等</option>
                     <option value={4}>★★★★☆ 进阶</option>
                     <option value={5}>★★★★★ 硬核</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">适合人群 *</label>
+                  <select className="form-select" value={audience} onChange={e => setAudience(e.target.value)}>
+                    <option value="新手友好">🌱 新手友好</option>
+                    <option value="进阶">🔥 进阶</option>
+                    <option value="硬核">💀 硬核</option>
                   </select>
                 </div>
               </div>

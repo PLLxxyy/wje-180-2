@@ -10,7 +10,7 @@ router.get('/', (req: AuthRequest, res: Response) => {
   try {
     const { status, script_type, search } = req.query;
     let query = `
-      SELECT r.*, s.name as script_name, s.type as script_type, s.difficulty,
+      SELECT r.*, s.name as script_name, s.type as script_type, s.difficulty, s.audience,
              s.min_players, s.max_players as script_max_players, s.duration,
              s.description as script_description, s.avg_rating,
              u.store_name as store_title, u.store_address
@@ -58,7 +58,7 @@ router.get('/', (req: AuthRequest, res: Response) => {
 router.get('/:id', (req: AuthRequest, res: Response) => {
   try {
     const room = db.prepare(`
-      SELECT r.*, s.name as script_name, s.type as script_type, s.difficulty,
+      SELECT r.*, s.name as script_name, s.type as script_type, s.difficulty, s.audience,
              s.min_players, s.max_players as script_max_players, s.duration,
              s.description as script_description, s.avg_rating,
              u.store_name as store_title, u.store_address, u.phone as store_phone

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../utils/api';
 import { useToast } from '../App';
-import { formatDate, getStatusLabel, getTypeTagClass } from '../utils/helpers';
+import { formatDate, getStatusLabel, getTypeTagClass, getAudienceTagClass, getAudienceEmoji } from '../utils/helpers';
 
 export default function StoreDashboard() {
   const [stats, setStats] = useState<any>(null);
@@ -218,6 +218,7 @@ export default function StoreDashboard() {
                     <tr>
                       <th>剧本名称</th>
                       <th>类型</th>
+                      <th>适合人群</th>
                       <th>难度</th>
                       <th>人数</th>
                       <th>时长</th>
@@ -231,6 +232,7 @@ export default function StoreDashboard() {
                       <tr key={s.id}>
                         <td style={{ fontWeight: 600 }}>{s.name}</td>
                         <td><span className={`tag ${getTypeTagClass(s.type)}`}>{s.type}</span></td>
+                        <td><span className={`tag ${getAudienceTagClass(s.audience)}`}>{getAudienceEmoji(s.audience)} {s.audience}</span></td>
                         <td>{'★'.repeat(s.difficulty)}{'☆'.repeat(5 - s.difficulty)}</td>
                         <td>{s.min_players}-{s.max_players}人</td>
                         <td>{s.duration}分钟</td>

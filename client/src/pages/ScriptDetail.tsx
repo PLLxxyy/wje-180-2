@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../utils/api';
 import { useAuth, useToast } from '../App';
 import StarRating from '../components/StarRating';
-import { getTypeTagClass, getTypeCoverClass, getTypeEmoji, renderDifficulty, formatDate, getStatusLabel } from '../utils/helpers';
+import { getTypeTagClass, getTypeCoverClass, getTypeEmoji, renderDifficulty, formatDate, getStatusLabel, getAudienceTagClass, getAudienceEmoji } from '../utils/helpers';
 
 export default function ScriptDetail() {
   const { id } = useParams<{ id: string }>();
@@ -87,6 +87,7 @@ export default function ScriptDetail() {
           <div className="detail-title">{script.name}</div>
           <div className="detail-meta">
             <span className={`tag ${getTypeTagClass(script.type)}`}>{script.type}</span>
+            <span className={`tag ${getAudienceTagClass(script.audience)}`}>{getAudienceEmoji(script.audience)} {script.audience}</span>
             <span className="tag tag-default">难度: {renderDifficulty(script.difficulty)}</span>
             <span className="tag tag-default">👥 {script.min_players}-{script.max_players}人</span>
             <span className="tag tag-default">⏱ {script.duration}分钟</span>

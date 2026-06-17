@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../utils/api';
 import { useAuth, useToast } from '../App';
-import { formatDate, getTypeTagClass, getStatusLabel, getTypeEmoji, renderDifficulty } from '../utils/helpers';
+import { formatDate, getTypeTagClass, getStatusLabel, getTypeEmoji, renderDifficulty, getAudienceTagClass, getAudienceEmoji } from '../utils/helpers';
 
 export default function RoomSquare() {
   const [rooms, setRooms] = useState<any[]>([]);
@@ -109,6 +109,9 @@ export default function RoomSquare() {
                   <div className="room-card-info">
                     <span className="room-card-info-item">📅 {formatDate(room.start_time)}</span>
                     <span className="room-card-info-item">⏱ {room.duration}分钟</span>
+                    <span className={`tag ${getAudienceTagClass(room.audience)}`} style={{ fontSize: 11, padding: '2px 6px' }}>
+                      {getAudienceEmoji(room.audience)} {room.audience}
+                    </span>
                     <span className="room-card-info-item">难度: {renderDifficulty(room.difficulty)}</span>
                   </div>
 

@@ -8,7 +8,7 @@ const router = Router();
 // Get all scripts (public)
 router.get('/', (req: AuthRequest, res: Response) => {
   try {
-    const { type, difficulty, search, store_id, sort } = req.query;
+    const { type, difficulty, audience, search, store_id, sort } = req.query;
     let query = `
       SELECT s.*, u.nickname as store_name, u.store_name as store_title
       FROM scripts s
@@ -25,6 +25,11 @@ router.get('/', (req: AuthRequest, res: Response) => {
     if (difficulty) {
       query += ' AND s.difficulty = ?';
       params.push(Number(difficulty));
+    }
+
+    if (audience && audience !== 'all') {
+      query += ' AND s.audience = ?';
+      params.push(audience);
     }
 
     if (search) {
@@ -93,9 +98,9 @@ router.get('/:id', (req: AuthRequest, res: Response) => {
 // Create script (store only)
 router.post('/', authMiddleware, storeAuth, (req: AuthRequest, res: Response) => {
   try {
-    const { name, type, difficulty, minPlayers, maxPlayers, duration, description, tags } = req.body;
+    const { name, type, difficulty, audience, minPlayers, maxPlayers, duration, description, tags } = req.body;
 
-    if (!name || !type || !difficulty || !minPlayers || !maxPlayers || !duration || !description) {
+    if (!name || !type || !difficulty || !audience || !minPlayers || !maxPlayers || !duration || !description) {
       return res.status(400).json({ error: '请填写所有必填字段' });
     }
 
@@ -108,9 +113,9 @@ router.post('/', authMiddleware, storeAuth, (req: AuthRequest, res: Response) =>
     const id = uuidv4();
 
     db.prepare(`
-      INSERT INTO scripts (id, store_id, name, type, difficulty, min_players, max_players, duration, description, tags)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(id, req.user!.id, name, type, difficulty, minPlayers, maxPlayers, duration, description, JSON.stringify(tags || []));
+      INSERT INTO scripts (id, store_id, name, type, difficulty, audience, min_players, max_players, duration, description, tags)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(id, req.user!.id, name, type, difficulty, audience, minPlayers, maxPlayers, duration, description, JSON.stringify(tags || []));
 
     res.status(201).json({ message: '剧本发布成功', id });
   } catch (err: any) {
@@ -126,13 +131,14 @@ router.put('/:id', authMiddleware, storeAuth, (req: AuthRequest, res: Response) 
       return res.status(404).json({ error: '剧本不存在或无权修改' });
     }
 
-    const { name, type, difficulty, minPlayers, maxPlayers, duration, description, tags } = req.body;
+    const { name, type, difficulty, audience, minPlayers, maxPlayers, duration, description, tags } = req.body;
 
     db.prepare(`
       UPDATE scripts SET
         name = COALESCE(?, name),
         type = COALESCE(?, type),
         difficulty = COALESCE(?, difficulty),
+        audience = COALESCE(?, audience),
         min_players = COALESCE(?, min_players),
         max_players = COALESCE(?, max_players),
         duration = COALESCE(?, duration),
@@ -140,7 +146,7 @@ router.put('/:id', authMiddleware, storeAuth, (req: AuthRequest, res: Response) 
         tags = COALESCE(?, tags),
         updated_at = datetime('now')
       WHERE id = ?
-    `).run(name, type, difficulty, minPlayers, maxPlayers, duration, description, tags ? JSON.stringify(tags) : null, req.params.id);
+    `).run(name, type, difficulty, audience, minPlayers, maxPlayers, duration, description, tags ? JSON.stringify(tags) : null, req.params.id);
 
     res.json({ message: '剧本更新成功' });
   } catch (err: any) {

@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../utils/api';
 import { useAuth, useToast } from '../App';
 import StarRating from '../components/StarRating';
-import { formatDate, getTypeTagClass, getStatusLabel, getTypeEmoji, renderDifficulty } from '../utils/helpers';
+import { formatDate, getTypeTagClass, getStatusLabel, getTypeEmoji, renderDifficulty, getAudienceTagClass, getAudienceEmoji } from '../utils/helpers';
 
 export default function RoomDetail() {
   const { id } = useParams<{ id: string }>();
@@ -125,6 +125,7 @@ export default function RoomDetail() {
           <div className="detail-title">{room.script_name}</div>
 
           <div className="detail-meta">
+            <span className={`tag ${getAudienceTagClass(room.audience)}`}>{getAudienceEmoji(room.audience)} {room.audience}</span>
             <span className="tag tag-default">难度: {renderDifficulty(room.difficulty)}</span>
             <span className="tag tag-default">👥 {room.min_players}-{room.script_max_players}人</span>
             <span className="tag tag-default">⏱ {room.duration}分钟</span>

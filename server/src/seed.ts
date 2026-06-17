@@ -52,39 +52,39 @@ const script7Id = uuidv4();
 const script8Id = uuidv4();
 
 const insertScript = db.prepare(`
-  INSERT INTO scripts (id, store_id, name, type, difficulty, min_players, max_players, duration, description, tags, avg_rating, review_count)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  INSERT INTO scripts (id, store_id, name, type, difficulty, audience, min_players, max_players, duration, description, tags, avg_rating, review_count)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
 
-insertScript.run(script1Id, store1Id, '消失的证人', '推理', 4, 4, 7, 240,
+insertScript.run(script1Id, store1Id, '消失的证人', '推理', 4, '进阶', 4, 7, 240,
   '一场法庭上的谋杀案，唯一的证人离奇消失。每个嫌疑人都有不在场证明，但真相只有一个。你需要通过缜密的推理找出真正的凶手。',
   JSON.stringify(['硬核推理', '法庭', '悬疑']), 4.5, 2);
 
-insertScript.run(script2Id, store1Id, '樱花树下的约定', '情感', 2, 4, 6, 180,
+insertScript.run(script2Id, store1Id, '樱花树下的约定', '情感', 2, '新手友好', 4, 6, 180,
   '春天的樱花树下，五个年轻人重聚。十年前的约定、被遗忘的承诺、深藏心底的秘密，一段关于友情与爱情的感人故事。',
   JSON.stringify(['催泪', '友情', '爱情']), 4.8, 3);
 
-insertScript.run(script3Id, store1Id, '午夜凶铃', '恐怖', 4, 5, 8, 300,
+insertScript.run(script3Id, store1Id, '午夜凶铃', '恐怖', 4, '进阶', 5, 8, 300,
   '一栋百年老宅，一封神秘的邀请函。午夜的钟声响起时，真相将浮出水面。胆小者慎入！本剧本包含恐怖元素和惊吓环节。',
   JSON.stringify(['沉浸恐怖', '古宅', '惊悚']), 4.2, 1);
 
-insertScript.run(script4Id, store2Id, '欢乐大本营', '欢乐', 1, 4, 8, 150,
+insertScript.run(script4Id, store2Id, '欢乐大本营', '欢乐', 1, '新手友好', 4, 8, 150,
   '一场欢乐的聚会，一个有趣的案件。轻松愉快的推理过程，适合新手入门和朋友聚会。保证让你笑到肚子疼！',
   JSON.stringify(['欢乐', '新手友好', '搞笑']), 4.0, 2);
 
-insertScript.run(script5Id, store2Id, '暗夜追踪', '推理', 5, 6, 8, 360,
+insertScript.run(script5Id, store2Id, '暗夜追踪', '推理', 5, '硬核', 6, 8, 360,
   '连环杀手在城市中游荡，警方束手无策。你作为特别调查组的一员，必须在凶手再次作案前找出他的真实身份。高难度硬核推理。',
   JSON.stringify(['硬核推理', '连环杀手', '刑侦']), 4.9, 1);
 
-insertScript.run(script6Id, store2Id, '时光邮局', '情感', 2, 3, 5, 200,
+insertScript.run(script6Id, store2Id, '时光邮局', '情感', 2, '新手友好', 3, 5, 200,
   '一家只在午夜营业的邮局，可以寄送跨越时空的信件。每个人都有一个想要改变的过去，但时间真的可以重来吗？',
   JSON.stringify(['奇幻', '催泪', '穿越']), 4.6, 2);
 
-insertScript.run(script7Id, store1Id, '密室逃脱：终极挑战', '推理', 3, 4, 6, 180,
+insertScript.run(script7Id, store1Id, '密室逃脱：终极挑战', '推理', 3, '进阶', 4, 6, 180,
   '你们被困在一个神秘的密室中，只有破解所有谜题才能逃出。但密室中还隐藏着一个更大的秘密……',
   JSON.stringify(['密室', '解谜', '推理']), 4.3, 0);
 
-insertScript.run(script8Id, store2Id, '江湖恩仇录', '情感', 3, 5, 7, 270,
+insertScript.run(script8Id, store2Id, '江湖恩仇录', '情感', 3, '进阶', 5, 7, 270,
   '江湖风云变幻，恩怨情仇交织。一个神秘的武林大会，一场未了的恩仇。在刀光剑影中，感受侠骨柔情。',
   JSON.stringify(['武侠', '古风', '情感']), 4.7, 1);
 

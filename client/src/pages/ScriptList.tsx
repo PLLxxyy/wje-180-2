@@ -1,25 +1,27 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../utils/api';
-import { getTypeTagClass, getTypeCoverClass, getTypeEmoji, renderDifficulty } from '../utils/helpers';
+import { getTypeTagClass, getTypeCoverClass, getTypeEmoji, renderDifficulty, getAudienceTagClass, getAudienceEmoji } from '../utils/helpers';
 
 export default function ScriptList() {
   const [scripts, setScripts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [type, setType] = useState('all');
+  const [audience, setAudience] = useState('all');
   const [sort, setSort] = useState('latest');
   const navigate = useNavigate();
 
   useEffect(() => {
     loadScripts();
-  }, [type, sort]);
+  }, [type, audience, sort]);
 
   const loadScripts = async () => {
     setLoading(true);
     try {
       const params: Record<string, string> = {};
       if (type !== 'all') params.type = type;
+      if (audience !== 'all') params.audience = audience;
       if (sort !== 'latest') params.sort = sort;
       if (search) params.search = search;
       const data = await api.getScripts(params);
@@ -59,6 +61,12 @@ export default function ScriptList() {
             <option value="恐怖">恐怖</option>
             <option value="欢乐">欢乐</option>
           </select>
+          <select className="filter-select" value={audience} onChange={e => setAudience(e.target.value)}>
+            <option value="all">全部人群</option>
+            <option value="新手友好">🌱 新手友好</option>
+            <option value="进阶">🔥 进阶</option>
+            <option value="硬核">💀 硬核</option>
+          </select>
           <select className="filter-select" value={sort} onChange={e => setSort(e.target.value)}>
             <option value="latest">最新发布</option>
             <option value="rating">评分最高</option>
@@ -89,6 +97,7 @@ export default function ScriptList() {
                   <div className="script-card-title">{script.name}</div>
                   <div className="script-card-meta">
                     <span className={`tag ${getTypeTagClass(script.type)}`}>{script.type}</span>
+                    <span className={`tag ${getAudienceTagClass(script.audience)}`}>{getAudienceEmoji(script.audience)} {script.audience}</span>
                     <span className="tag tag-default">{renderDifficulty(script.difficulty)}</span>
                     <span className="tag tag-default">👥 {script.min_players}-{script.max_players}人</span>
                     <span className="tag tag-default">⏱ {script.duration}分钟</span>
